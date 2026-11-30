@@ -88,6 +88,41 @@ if (statusInventory) {
   statusInventory.textContent = gameState.inventory.join(", ");
 }
 
+// Display recruited mentees on the result page
+const menteeCards = document.querySelectorAll(".team-card[data-mentee]");
+
+for (const card of menteeCards) {
+  const mentee = card.dataset.mentee;
+
+  if (gameState.mentees.includes(mentee)) {
+    card.style.display = "";
+    const score = gameState.trustScores[mentee.toLowerCase()];
+    card.querySelector("span").textContent = score;
+  } else {
+    card.style.display = "none";
+  }
+}
+
+// Display ending based on total trust points
+const endingDescription = document.querySelector("#ending-description");
+if (endingDescription) {
+  const totalTrust =
+    gameState.trustScores.wukong +
+    gameState.trustScores.pigsy +
+    gameState.trustScores.sandy;
+// Display total trust score and percentage
+    document.querySelector("#total-trust-score").textContent = totalTrust;
+    const trustPercent = Math.round(totalTrust / 120 * 100);
+    document.querySelector("#total-trust-percent").textContent = trustPercent;
+  if (totalTrust >= 80) {
+    endingDescription.textContent = "Good Ending";
+  } else if (totalTrust >= 40) {
+    endingDescription.textContent = "Normal Ending";
+  } else {
+    endingDescription.textContent = "Bad Ending";
+  }
+}
+
 //index page:Determine whether the age meets the game's requirements
 function handleInfoSubmit() {
   const ageInput = document.querySelector("#player-age");//Get the element for the age input field
@@ -315,7 +350,7 @@ document.addEventListener("click", function(event){
   if (id === "wiki-btn"){
     window.open("https://en.wikipedia.org/wiki/Journey_to_the_West", "_blank", "noopener,noreferrer");
   }else if(id === "play-again-btn"){
-     resetGameState();//before play again, clear before game data.
+    resetGameState();//before play again, clear before game data.
     sessionStorage.removeItem("chapter1CurrentStep");
     sessionStorage.removeItem("chapter2CurrentStep");
     sessionStorage.removeItem("chapter3CurrentStep");

@@ -3,6 +3,91 @@ const playerState = {
   name: "",
   age: 0
 };
+
+//Game information
+const gameState = {
+  location: "",
+  mentees: [],
+  trustScores: {
+    wukong: 0,
+    pigsy: 0,
+    sandy: 0
+  },
+  inventory: []
+};
+
+// Save game state to sessionStorage
+function saveGameState() {
+  sessionStorage.setItem("journeyGameState", JSON.stringify(gameState));
+}
+
+// Reset game state for a new game(used for play again and start a new game)
+function resetGameState() {
+  gameState.location = "";
+  gameState.mentees = [];
+  gameState.trustScores = {
+    wukong: 0,
+    pigsy: 0,
+    sandy: 0
+  };
+  gameState.inventory = [];
+  saveGameState();
+}
+
+// Load game state from sessionStorage
+function loadGameState() {
+  const savedState = sessionStorage.getItem("journeyGameState");
+
+  if (savedState) {
+    savedData = JSON.parse(savedState)
+    Object.assign(gameState, savedData);//Used to copy the properties of savedState into object gameState
+  }
+}
+
+// Load saved game data when the page loads
+loadGameState();
+
+// Update location when entering Chapter 1-3
+if (window.location.pathname === "/chapter-1") {
+  gameState.location = "Hand Mountain";
+  saveGameState();
+}else if (window.location.pathname === "/chapter-2") {
+  gameState.location = "Gao Village";
+  saveGameState();
+} else if (window.location.pathname === "/chapter-3") {
+  gameState.location = "Flowingsand River";
+  saveGameState();
+}
+
+// Display location on the status page
+const statusLocation = document.querySelector("#status-location");
+if (statusLocation) {
+  statusLocation.textContent = gameState.location;
+}
+
+// Display mentees on the status page
+const statusMentee = document.querySelector("#status-mentee");
+
+if (statusMentee) {
+  statusMentee.textContent = gameState.mentees.join(", ");
+}
+
+// Display total trust points on the status page
+const statusTrustPoints = document.querySelector("#status-trust-points");
+if (statusTrustPoints) {
+  statusTrustPoints.textContent =
+    gameState.trustScores.wukong +
+    gameState.trustScores.pigsy +
+    gameState.trustScores.sandy;
+}
+
+// Display inventory on the status page
+const statusInventory = document.querySelector("#status-inventory");
+
+if (statusInventory) {
+  statusInventory.textContent = gameState.inventory.join(", ");
+}
+
 //index page:Determine whether the age meets the game's requirements
 function handleInfoSubmit() {
   const ageInput = document.querySelector("#player-age");//Get the element for the age input field
@@ -66,6 +151,7 @@ showWelcomeName();
 const startGameBtn = document.querySelector("#start-game-btn");
 if (startGameBtn) {
   startGameBtn.addEventListener("click", function () {
+    resetGameState();//before start game, clear before game data.
     sessionStorage.removeItem("chapter1CurrentStep");
     sessionStorage.removeItem("chapter2CurrentStep");
     sessionStorage.removeItem("chapter3CurrentStep");
@@ -89,12 +175,28 @@ function setupChapterSteps(containerId, storageKey) {
       const step = steps[i];
       if (step.dataset.step === targetStep) {
         step.style.display = "block";
+        const mentee = step.dataset.mentee;
+        const trust = step.dataset.trust;
+        if (trust !== undefined) {
+          if (window.location.pathname === "/chapter-1") {
+            gameState.trustScores.wukong = Number(trust);
+          } else if (window.location.pathname === "/chapter-2") {
+            gameState.trustScores.pigsy = Number(trust);
+          } else if (window.location.pathname === "/chapter-3") {
+            gameState.trustScores.sandy = Number(trust);
+          }
+            saveGameState();
+          }
+
+        if (mentee && !gameState.mentees.includes(mentee)) {
+          gameState.mentees.push(mentee);
+          saveGameState();
+        }
       } else {
         step.style.display = "none";
       }
     }
   }
-  
   const savedStep = sessionStorage.getItem(storageKey) || "1";
   showStep(savedStep);
 
@@ -103,6 +205,25 @@ function setupChapterSteps(containerId, storageKey) {
     if (!btn || !container.contains(btn)) {
       return;
     }
+    // Read the item from the clicked button
+    const item = btn.dataset.item;
+    if (item && !gameState.inventory.includes(item)) {//The item exists, but is not yet in the inventory; this prevents duplicate pickups.
+      gameState.inventory.push(item);
+      saveGameState();
+    }
+    // Remove the gifted item from inventory
+    const gift = btn.dataset.give;
+    if (gift) {
+      if (!gameState.inventory.includes(gift)) {
+        alert("You don't have this item!");
+        return;
+      }
+      gameState.inventory = gameState.inventory.filter(
+        item => item !== gift
+      );
+      saveGameState();
+    }
+
     const nextStep = btn.dataset.next;
     if (nextStep) {
       showStep(nextStep);
@@ -194,6 +315,7 @@ document.addEventListener("click", function(event){
   if (id === "wiki-btn"){
     window.open("https://en.wikipedia.org/wiki/Journey_to_the_West", "_blank", "noopener,noreferrer");
   }else if(id === "play-again-btn"){
+     resetGameState();//before play again, clear before game data.
     sessionStorage.removeItem("chapter1CurrentStep");
     sessionStorage.removeItem("chapter2CurrentStep");
     sessionStorage.removeItem("chapter3CurrentStep");

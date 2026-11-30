@@ -94,7 +94,7 @@ function setupChapterSteps(containerId, storageKey) {
       }
     }
   }
-
+  
   const savedStep = sessionStorage.getItem(storageKey) || "1";
   showStep(savedStep);
 
@@ -115,7 +115,7 @@ setupChapterSteps("#chapter1-container", "chapter1CurrentStep");
 setupChapterSteps("#chapter2-container", "chapter2CurrentStep");
 setupChapterSteps("#chapter3-container", "chapter3CurrentStep");
 
-//When a button "statusSS" on any page is clicked, record the current page URL and navigate to the status page.
+//When a button "status" on any page is clicked, record the current page URL and navigate to the status page.
 document.addEventListener("click", function (event) {
   const statusBtn = event.target.closest(".status-btn");//find status button
   if (!statusBtn) {
@@ -148,6 +148,7 @@ document.addEventListener("click", function(event){
   }
 })
 
+//Listen for the "Continue" buttons on the four finish pages of Chapter 1, and navigate to Chapter 2.
 document.addEventListener("click", function(event){
   const btn = event.target.closest(".chapter2-btn");
   if (!btn) {
@@ -158,6 +159,7 @@ document.addEventListener("click", function(event){
   window.location.href = "/chapter-2";
 });
 
+//Listen for the "Continue" buttons on the four finish pages of Chapter 2, and navigate to Chapter 3.
 document.addEventListener("click", function (event) {
   const chapter3Btn = event.target.closest(".chapter3-btn");
   if (!chapter3Btn) {
@@ -168,3 +170,35 @@ document.addEventListener("click", function (event) {
   sessionStorage.setItem("chapter3CurrentStep", "1");
   window.location.href = "/chapter-3"; 
 });
+
+////Listen for the "game_result" buttons on the four finish pages of Chapter 3, and navigate to game_result page.
+document.addEventListener("click", function (event) {
+  const resultBtn = event.target.closest(".game-result-btn");
+  if (!resultBtn) {
+    return;
+  }
+  sessionStorage.removeItem("chapter1CurrentStep");
+  sessionStorage.removeItem("chapter2CurrentStep");
+  sessionStorage.removeItem("chapter3CurrentStep");
+
+  window.location.href = "/game_result";
+});
+
+//Listen for events on the three buttons within `game_result` and implement page navigation.
+document.addEventListener("click", function(event){
+  const resultActionBtn = event.target.closest("#wiki-btn, #play-again-btn, #result-exit-btn");
+  if (!resultActionBtn){
+    return;
+  }
+  const id = resultActionBtn.id;
+  if (id === "wiki-btn"){
+    window.open("https://en.wikipedia.org/wiki/Journey_to_the_West", "_blank", "noopener,noreferrer");
+  }else if(id === "play-again-btn"){
+    sessionStorage.removeItem("chapter1CurrentStep");
+    sessionStorage.removeItem("chapter2CurrentStep");
+    sessionStorage.removeItem("chapter3CurrentStep");
+    window.location.href = "/chapter-1";
+  }else if(id === "result-exit-btn"){
+    window.location.href = "/home";
+  }
+})

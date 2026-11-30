@@ -32,6 +32,10 @@ def guide():
 def status():
     return send_from_directory("static/html", "status.html")
 
+@app.route("/game_result")
+def game_result():
+    return send_from_directory("static/html", "game_result.html")
+
 
 
 @app.route("/static/<path:filename>")

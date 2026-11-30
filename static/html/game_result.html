@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Result - Journey to the West</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/game.js" defer></script>
+</head>
+<body>
+  <main id="result-container" class="container">
+    <header class="result-header">
+      <h1>GAME RESULT</h1>
+    </header>
+
+    <hr>//HTML's built-in horizontal rule tag
+
+    <section class="team-section">
+      <h2>YOUR TEAM</h2>
+      <div class="team-cards" id="result-team-cards">
+        <div class="team-card" id="team-master">
+          <div class="avatar-box"></div>
+          <p>Master</p>
+        </div>
+
+        <div class="team-card" id="team-mentee-1">
+          <div class="avatar-box"></div>
+          <p>Mentee 1 ♥ <span id="mentee1-score">?</span></p>
+        </div>
+
+        <div class="team-card" id="team-mentee-2">
+          <div class="avatar-box"></div>
+          <p>Mentee 2 ♥ <span id="mentee2-score">?</span></p>
+        </div>
+
+        <div class="team-card" id="team-mentee-3">
+          <div class="avatar-box"></div>
+          <p>Mentee 3 ♥ <span id="mentee3-score">?</span></p>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="ending-overview">
+      <div class="ending-box">
+        <h2>ENDING</h2>
+        <p id="ending-description">
+          Based on the different trust scores, show different game ending to player.
+        </p>
+      </div>
+
+      <div class="trust-circle-box">
+        <h3>TRUST SCORES</h3>
+        <p class="total-trust"><span id="total-trust-percent">?</span>%</p>
+        <ul class="mentee-breakdown">
+          <li>Mentee 1: <span id="circle-mentee1">?</span></li>
+          <li>Mentee 2: <span id="circle-mentee2">?</span></li>
+          <li>Mentee 3: <span id="circle-mentee3">?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr>
+
+    <footer class="result-actions">
+      <button type="button" id="wiki-btn" class="wiki-btn">Wiki: Journey to the West</button>
+      <button type="button" id="play-again-btn">PLAY AGAIN</button>
+      <button type="button" id="result-exit-btn">EXIT GAME</button>
+    </footer>
+  </main>
+</body>
+</html>

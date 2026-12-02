@@ -426,11 +426,11 @@ if (endingDescription) {
     const trustPercent = Math.round(totalTrust / 120 * 100);
     document.querySelector("#total-trust-percent").textContent = trustPercent;
   if (totalTrust >= 80) {
-    endingDescription.textContent = "Good Ending";
+    endingDescription.textContent = "Best partnership. The team start their journey as trust and equal companions.";
   } else if (totalTrust >= 40) {
-    endingDescription.textContent = "Normal Ending";
+    endingDescription.textContent = "Good cooperation. The team functions like a professional group in the beginning.";
   } else {
-    endingDescription.textContent = "Bad Ending";
+    endingDescription.textContent = "Forced team. The team walk into the journey under tension and mistrust.";
   }
 }
 

@@ -1,0 +1,18 @@
+{
+    "gameState": {
+        "location": "Gao Village",
+        "mentees": [
+            "Wukong"
+        ],
+        "trustScores": {
+            "wukong": 40,
+            "pigsy": 0,
+            "sandy": 0
+        },
+        "inventory": []
+    },
+    "currentChapterUrl": "/chapter-2",
+    "chapter1CurrentStep": null,
+    "chapter2CurrentStep": "4",
+    "chapter3CurrentStep": null
+}

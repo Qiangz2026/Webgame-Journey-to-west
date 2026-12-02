@@ -50,12 +50,15 @@ loadGameState();
 // Update location when entering Chapter 1-3
 if (window.location.pathname === "/chapter-1") {
   gameState.location = "Hand Mountain";
+  sessionStorage.setItem("currentChapterUrl", "/chapter-1");//Save the current chapter when entering Chapter 1
   saveGameState();
 }else if (window.location.pathname === "/chapter-2") {
   gameState.location = "Gao Village";
+  sessionStorage.setItem("currentChapterUrl", "/chapter-2");
   saveGameState();
 } else if (window.location.pathname === "/chapter-3") {
   gameState.location = "Flowingsand River";
+  sessionStorage.setItem("currentChapterUrl", "/chapter-3");
   saveGameState();
 }
 
@@ -194,7 +197,47 @@ if (startGameBtn) {
   });
 }
 
-// 改动：把原来的 showStep + #chapter1-container 封装成可复用的函数
+// Resume game from saved data
+const resumeGameBtn = document.querySelector("#resume-game-btn");
+
+if (resumeGameBtn) {
+  resumeGameBtn.addEventListener("click", async function () {
+    try {
+      const response = await fetch("/api/load", {
+        method: "GET"
+      });
+      if (response.status === 404) {
+        alert("No saved game found.");
+        return;
+      }
+      if (!response.ok) {
+        alert("Failed to load game data.");
+        return;
+      }
+      const data = await response.json();
+      Object.assign(gameState, data.gameState);//Copy the game state from the server to the current gameState.
+      saveGameState();//Save the recovered data to the browser's sessionStorage.
+      sessionStorage.setItem("currentChapterUrl", data.currentChapterUrl);//Resave the chapter paths from the server-side save data into the browser's sessionStorage.
+      const stepKeys = [
+        "chapter1CurrentStep",
+        "chapter2CurrentStep",
+        "chapter3CurrentStep"
+      ];
+
+      for (const key of stepKeys) {
+        if (data[key] !== null) {
+          sessionStorage.setItem(key, data[key]);
+        } else {
+          sessionStorage.removeItem(key);
+        }
+      }
+      window.location.href = data.currentChapterUrl;
+    } catch (error) {
+      alert("Unable to load game data.");
+    }  
+  });
+}
+
 function setupChapterSteps(containerId, storageKey) {
   const container = document.querySelector(containerId);
   if (!container) {
@@ -284,7 +327,7 @@ document.addEventListener("click", function (event) {
 });
 
 //Three buttons in status page linked to somewhere
-document.addEventListener("click", function(event){
+document.addEventListener("click", async function(event){
   const statusActionBtn = event.target.closest("#back-to-game-btn, #save-data-btn, #exit-to-home-btn");
   if (!statusActionBtn){
     return;
@@ -297,8 +340,29 @@ document.addEventListener("click", function(event){
     }else {
       window.location.href = "/chapter1";//wait change to current chapter html
     }
-  }else if (id === "save-data-btn"){
-    alert("Game data saved.");//just show message,later add data store.
+  }else if (id === "save-data-btn"){//Save game data to the backend in JSON format.
+    const saveData = {
+      gameState: gameState,
+      currentChapterUrl: sessionStorage.getItem("currentChapterUrl"),
+      chapter1CurrentStep: sessionStorage.getItem("chapter1CurrentStep"),
+      chapter2CurrentStep: sessionStorage.getItem("chapter2CurrentStep"),
+      chapter3CurrentStep: sessionStorage.getItem("chapter3CurrentStep")
+    };
+    try {
+      const response = await fetch("/api/save", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(saveData)
+      });
+
+      if (response.ok) {
+        alert("Game data saved successfully!");
+      } else {
+        alert("Failed to save game data.");
+      }
+    } catch (error) {
+      alert("Unable to connect to the server.");
+    }
   }else if (id === "exit-to-home-btn"){
     window.location.href = "/home";
   }

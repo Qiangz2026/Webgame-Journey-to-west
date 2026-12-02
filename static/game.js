@@ -1,3 +1,4 @@
+// 1. Global State
 //Define an initial player state object to store the player's information
 const playerState = {
   name: "",
@@ -16,6 +17,7 @@ const gameState = {
   inventory: []
 };
 
+// 2. Game State Functions
 // Save game state to sessionStorage
 function saveGameState() {
   sessionStorage.setItem("journeyGameState", JSON.stringify(gameState));
@@ -39,11 +41,12 @@ function loadGameState() {
   const savedState = sessionStorage.getItem("journeyGameState");
 
   if (savedState) {
-    savedData = JSON.parse(savedState)
+    const savedData = JSON.parse(savedState);
     Object.assign(gameState, savedData);//Used to copy the properties of savedState into object gameState
   }
 }
 
+// 3. Game Initialization
 // Load saved game data when the page loads
 loadGameState();
 
@@ -62,70 +65,7 @@ if (window.location.pathname === "/chapter-1") {
   saveGameState();
 }
 
-// Display location on the status page
-const statusLocation = document.querySelector("#status-location");
-if (statusLocation) {
-  statusLocation.textContent = gameState.location;
-}
-
-// Display mentees on the status page
-const statusMentee = document.querySelector("#status-mentee");
-
-if (statusMentee) {
-  statusMentee.textContent = gameState.mentees.join(", ");
-}
-
-// Display total trust points on the status page
-const statusTrustPoints = document.querySelector("#status-trust-points");
-if (statusTrustPoints) {
-  statusTrustPoints.textContent =
-    gameState.trustScores.wukong +
-    gameState.trustScores.pigsy +
-    gameState.trustScores.sandy;
-}
-
-// Display inventory on the status page
-const statusInventory = document.querySelector("#status-inventory");
-
-if (statusInventory) {
-  statusInventory.textContent = gameState.inventory.join(", ");
-}
-
-// Display recruited mentees on the result page
-const menteeCards = document.querySelectorAll(".team-card[data-mentee]");
-
-for (const card of menteeCards) {
-  const mentee = card.dataset.mentee;
-
-  if (gameState.mentees.includes(mentee)) {
-    card.style.display = "";
-    const score = gameState.trustScores[mentee.toLowerCase()];
-    card.querySelector("span").textContent = score;
-  } else {
-    card.style.display = "none";
-  }
-}
-
-// Display ending based on total trust points
-const endingDescription = document.querySelector("#ending-description");
-if (endingDescription) {
-  const totalTrust =
-    gameState.trustScores.wukong +
-    gameState.trustScores.pigsy +
-    gameState.trustScores.sandy;
-// Display total trust score and percentage
-    document.querySelector("#total-trust-score").textContent = totalTrust;
-    const trustPercent = Math.round(totalTrust / 120 * 100);
-    document.querySelector("#total-trust-percent").textContent = trustPercent;
-  if (totalTrust >= 80) {
-    endingDescription.textContent = "Good Ending";
-  } else if (totalTrust >= 40) {
-    endingDescription.textContent = "Normal Ending";
-  } else {
-    endingDescription.textContent = "Bad Ending";
-  }
-}
-
+// 4. Index Page
 //index page:Determine whether the age meets the game's requirements
 function handleInfoSubmit() {
   const ageInput = document.querySelector("#player-age");//Get the element for the age input field
@@ -171,6 +111,7 @@ function jumpPage(){
 }
 jumpPage();
 
+// 5. Home Page
 //Home page:Retrieve player information from local storage and display the name in the welcome message.
 function showWelcomeName(){
     const welcomeText = document.querySelector("#welcome-text");//find the element of welcome player
@@ -238,6 +179,7 @@ if (resumeGameBtn) {
   });
 }
 
+// 6. Chapter Pages
 function setupChapterSteps(containerId, storageKey) {
   const container = document.querySelector(containerId);
   if (!container) {
@@ -314,60 +256,6 @@ setupChapterSteps("#chapter1-container", "chapter1CurrentStep");
 setupChapterSteps("#chapter2-container", "chapter2CurrentStep");
 setupChapterSteps("#chapter3-container", "chapter3CurrentStep");
 
-//When a button "status" on any page is clicked, record the current page URL and navigate to the status page.
-document.addEventListener("click", function (event) {
-  const statusBtn = event.target.closest(".status-btn");//find status button
-  if (!statusBtn) {
-    return;
-  }
-  sessionStorage.setItem("statusReturnUrl", window.location.pathname);
-  window.location.href = "/status";
-  //sessionStorage.setItem("statusReturnUrl", window.location.href);//Store the current page URL: the URL of the webpage before navigate to the status page
-  //window.location.href = "/static/html/status.html";
-});
-
-//Three buttons in status page linked to somewhere
-document.addEventListener("click", async function(event){
-  const statusActionBtn = event.target.closest("#back-to-game-btn, #save-data-btn, #exit-to-home-btn");
-  if (!statusActionBtn){
-    return;
-  }
-  const id = statusActionBtn.id;
-  if (id === "back-to-game-btn"){
-    const returnUrl = sessionStorage.getItem("statusReturnUrl");
-    if (returnUrl){
-      window.location.href = returnUrl;
-    }else {
-      window.location.href = "/chapter1";//wait change to current chapter html
-    }
-  }else if (id === "save-data-btn"){//Save game data to the backend in JSON format.
-    const saveData = {
-      gameState: gameState,
-      currentChapterUrl: sessionStorage.getItem("currentChapterUrl"),
-      chapter1CurrentStep: sessionStorage.getItem("chapter1CurrentStep"),
-      chapter2CurrentStep: sessionStorage.getItem("chapter2CurrentStep"),
-      chapter3CurrentStep: sessionStorage.getItem("chapter3CurrentStep")
-    };
-    try {
-      const response = await fetch("/api/save", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(saveData)
-      });
-
-      if (response.ok) {
-        alert("Game data saved successfully!");
-      } else {
-        alert("Failed to save game data.");
-      }
-    } catch (error) {
-      alert("Unable to connect to the server.");
-    }
-  }else if (id === "exit-to-home-btn"){
-    window.location.href = "/home";
-  }
-})
-
 //Listen for the "Continue" buttons on the four finish pages of Chapter 1, and navigate to Chapter 2.
 document.addEventListener("click", function(event){
   const btn = event.target.closest(".chapter2-btn");
@@ -403,6 +291,128 @@ document.addEventListener("click", function (event) {
 
   window.location.href = "/game_result";
 });
+
+// 7. Status Page
+//When a button "status" on any page is clicked, record the current page URL and navigate to the status page.
+document.addEventListener("click", function (event) {
+  const statusBtn = event.target.closest(".status-btn");//find status button
+  if (!statusBtn) {
+    return;
+  }
+  sessionStorage.setItem("statusReturnUrl", window.location.pathname);
+  window.location.href = "/status";
+  //sessionStorage.setItem("statusReturnUrl", window.location.href);//Store the current page URL: the URL of the webpage before navigate to the status page
+  //window.location.href = "/static/html/status.html";
+});
+
+// Display location on the status page
+const statusLocation = document.querySelector("#status-location");
+if (statusLocation) {
+  statusLocation.textContent = gameState.location;
+}
+
+// Display mentees on the status page
+const statusMentee = document.querySelector("#status-mentee");
+
+if (statusMentee) {
+  statusMentee.textContent = gameState.mentees.join(", ");
+}
+
+// Display total trust points on the status page
+const statusTrustPoints = document.querySelector("#status-trust-points");
+if (statusTrustPoints) {
+  statusTrustPoints.textContent =
+    gameState.trustScores.wukong +
+    gameState.trustScores.pigsy +
+    gameState.trustScores.sandy;
+}
+
+// Display inventory on the status page
+const statusInventory = document.querySelector("#status-inventory");
+
+if (statusInventory) {
+  statusInventory.textContent = gameState.inventory.join(", ");
+}
+
+//Three buttons in status page linked to somewhere
+document.addEventListener("click", async function(event){
+  const statusActionBtn = event.target.closest("#back-to-game-btn, #save-data-btn, #exit-to-home-btn");
+  if (!statusActionBtn){
+    return;
+  }
+  const id = statusActionBtn.id;
+  if (id === "back-to-game-btn"){
+    const returnUrl = sessionStorage.getItem("statusReturnUrl");
+    if (returnUrl){
+      window.location.href = returnUrl;
+    }else {
+      window.location.href = "/chapter-1";//wait change to current chapter html
+    }
+  }else if (id === "save-data-btn"){//Save game data to the backend in JSON format.
+    const saveData = {
+      gameState: gameState,
+      currentChapterUrl: sessionStorage.getItem("currentChapterUrl"),
+      chapter1CurrentStep: sessionStorage.getItem("chapter1CurrentStep"),
+      chapter2CurrentStep: sessionStorage.getItem("chapter2CurrentStep"),
+      chapter3CurrentStep: sessionStorage.getItem("chapter3CurrentStep")
+    };
+    try {
+      const response = await fetch("/api/save", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(saveData)
+      });
+
+      if (response.ok) {
+        alert("Game data saved successfully!");
+      } else {
+        alert("Failed to save game data.");
+      }
+    } catch (error) {
+      alert("Unable to connect to the server.");
+    }
+  }else if (id === "exit-to-home-btn"){
+    if (confirm("Unsaved progress will be lost. Do you want to exit?")) {
+      window.location.href = "/home";
+    }
+  }
+})
+
+// 8. Game Result Page
+// Display recruited mentees on the result page
+const menteeCards = document.querySelectorAll(".team-card[data-mentee]");
+
+for (const card of menteeCards) {
+  const mentee = card.dataset.mentee;
+
+  if (gameState.mentees.includes(mentee)) {
+    card.style.display = "";
+    const score = gameState.trustScores[mentee.toLowerCase()];
+    card.querySelector("span").textContent = score;
+  } else {
+    card.style.display = "none";
+  }
+}
+
+// Display ending based on total trust points
+const endingDescription = document.querySelector("#ending-description");
+if (endingDescription) {
+  const totalTrust =
+    gameState.trustScores.wukong +
+    gameState.trustScores.pigsy +
+    gameState.trustScores.sandy;
+// Display total trust score and percentage
+    document.querySelector("#total-trust-score").textContent = totalTrust;
+    const trustPercent = Math.round(totalTrust / 120 * 100);
+    document.querySelector("#total-trust-percent").textContent = trustPercent;
+  if (totalTrust >= 80) {
+    endingDescription.textContent = "Good Ending";
+  } else if (totalTrust >= 40) {
+    endingDescription.textContent = "Normal Ending";
+  } else {
+    endingDescription.textContent = "Bad Ending";
+  }
+}
 
 //Listen for events on the three buttons within `game_result` and implement page navigation.
 document.addEventListener("click", function(event){

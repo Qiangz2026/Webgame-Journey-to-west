@@ -1,8 +1,14 @@
+#Import necessary modules
+#Flask is used for creating a Flask Web Application
+#send_from_directory is used for sending files from the specified directory to the browser
+#request is used for retrieving request data sent from the frontend
+#jsonify is used for converting Python data into a JSON-formatted HTTP response
 from flask import Flask, send_from_directory, request,  jsonify
 import json
 
-app = Flask(__name__)
+app = Flask(__name__)#Created a Flask application object and assigned it to the variable `app`
 
+# Create save Game Progress API
 @app.route("/api/save", methods=["POST"])#Create an API route named /api/save and allow the frontend to submit data to the backend.
 def save_game():
     data = request.get_json()##Receive JSON data sent from the frontend.
@@ -10,6 +16,7 @@ def save_game():
         json.dump(data, file, indent=4)
     return jsonify({"message": "Data received"})#Return a message to the frontend indicating that the data was received successfully.
 
+#Load Game Progress API
 @app.route("/api/load", methods=["GET"])#create an API named /api/load, and used to request data from a server.
 def load_game():
     try:
@@ -19,11 +26,12 @@ def load_game():
     except FileNotFoundError:
         return jsonify({"message": "No saved game found"}), 404
     
-
+# page route
 @app.route("/")
 def index():
     return send_from_directory("static/html", "index.html")
 
+#Example: when try to get into "http://localhost:3000/home"page, Flask will execute the `home()` function and send `home.html`—located in the `static/html` folder—to the browser.
 @app.route("/home")
 def home():
     return send_from_directory("static/html", "home.html")
@@ -52,9 +60,10 @@ def status():
 def game_result():
     return send_from_directory("static/html", "game_result.html")
 
-@app.route("/static/<path:filename>")
-def serve_static(filename):
-    return send_from_directory("static", filename)
+#Static File Routing: By default, Flask automatically provides a route for accessing the `static` folder. so the following three lines no need to add.
+#@app.route("/static/<path:filename>")
+#def serve_static(filename):
+#   return send_from_directory("static", filename)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=3000, debug=True)

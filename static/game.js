@@ -11,7 +11,7 @@ const gameState = {
   mentees: [],
   trustScores: {
     wukong: 0,
-    pigsy: 0,
+    bajay: 0,
     sandy: 0
   },
   inventory: []
@@ -24,12 +24,13 @@ function saveGameState() {
 }
 
 // Reset game state for a new game(used for play again and start a new game)
+//Call this function when the player clicks "Start Game" or "Play Again."
 function resetGameState() {
   gameState.location = "";
   gameState.mentees = [];
   gameState.trustScores = {
     wukong: 0,
-    pigsy: 0,
+    bajay: 0,
     sandy: 0
   };
   gameState.inventory = [];
@@ -221,7 +222,7 @@ function setupChapterSteps(containerId, storageKey) {
           if (window.location.pathname === "/chapter-1") {
             gameState.trustScores.wukong = Number(trust);
           } else if (window.location.pathname === "/chapter-2") {
-            gameState.trustScores.pigsy = Number(trust);
+            gameState.trustScores.bajay = Number(trust);
           } else if (window.location.pathname === "/chapter-3") {
             gameState.trustScores.sandy = Number(trust);
           }
@@ -343,7 +344,7 @@ const statusTrustPoints = document.querySelector("#status-trust-points");
 if (statusTrustPoints) {
   statusTrustPoints.textContent =
     gameState.trustScores.wukong +
-    gameState.trustScores.pigsy +
+    gameState.trustScores.bajay +
     gameState.trustScores.sandy;
 }
 
@@ -419,7 +420,7 @@ const endingDescription = document.querySelector("#ending-description");
 if (endingDescription) {
   const totalTrust =
     gameState.trustScores.wukong +
-    gameState.trustScores.pigsy +
+    gameState.trustScores.bajay +
     gameState.trustScores.sandy;
 // Display total trust score and percentage
     document.querySelector("#total-trust-score").textContent = totalTrust;

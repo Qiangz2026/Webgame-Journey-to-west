@@ -1,15 +1,15 @@
 // 1. Global State
-//Define an initial player state object to store the player's information
+//Store the player's personal information
 const playerState = {
   name: "",
   age: 0
 };
 
-//Game information
+//Store the current game state
 const gameState = {
-  location: "",
-  mentees: [],
-  trustScores: {
+  location: "", //current location
+  mentees: [],//recruited mentees
+  trustScores: {//individual trust scores
     wukong: 0,
     bajay: 0,
     sandy: 0
@@ -21,7 +21,7 @@ const gameState = {
 // Save game state to sessionStorage
 function saveGameState() {
   sessionStorage.setItem("journeyGameState", JSON.stringify(gameState));
-}
+}//sessionStorage can only store data in the form of strings. So need JSON.stringify(gameState)
 
 // Reset game state for a new game(used for play again and start a new game)
 //Call this function when the player clicks "Start Game" or "Play Again."

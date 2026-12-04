@@ -8,206 +8,104 @@
 </head>
 <body>
   <div id="chapter3-container" class="container">
-    <!-- chapter3-page1 -->
+    <!-- Step 1 -->
     <section class="story-step" data-step="1">
-      <h2>CHAPTER - 3: Meet the riverside Monster -- Sandy</h2>
-
-      <div class="image-box">
+        <h2>CHAPTER - 3: Meet the riverside Monster -- Sandy</h2>
         <img src="/static/pictures/flowingsand_river.png" alt="Flowingsand River">
-      </div>
-
-      <div class="button-group">
         <button type="button" class="next-step-btn" data-next="2">START</button>
-      </div>
     </section>
 
-    <!-- chapter3-page2 -->
-     <section class="story-step" data-step="2">
-      <!-- show arrived text -->
-      <div class="location-info">
+    <!-- Step 2 -->
+    <section class="story-step" data-step="2">
         <h2>YOU Arrived</h2>
         <h3>Flowingsand River.</h3>
-      </div>
-
-      <!-- show description of chapter2 -->
-      <div class="description-area">
         <p>
-          <strong>DESCRIPTION :</strong>
-         At the scary Flowingsand River, a fierce, red-bearded river monster emerges from the deep waters.
-         He was once the General of the Guard team. He was exiled for breaking a valuable crystal and today suffers daily torture from flying swords.
+            <strong>DESCRIPTION :</strong>
+            At the scary Flowingsand River, a fierce, red-bearded river monster emerges from the deep waters.
+            He was once the General of the Guard team. He was exiled for breaking a valuable crystal and today suffers daily torture from flying swords.
         </p>
-      </div>
-
-      <!-- button to page3 -->
-      <div class="button-group">
         <button type="button" class="next-step-btn" data-next="3">CONTINUE</button>
-      </div>
     </section>
 
-    <!--page3: --> 
+    <!-- Step 3 -->
     <section class="story-step" data-step="3">
-      <div class="event-banner">
         <h3>some text</h3>
-      </div>
-
-      <!-- button to page4 -->
-      <div class="button-group">
         <button type="button" class="next-step-btn" data-next="4">CONTINUE</button>
-      </div>
     </section>
 
-    <!-- show page4 -->
+    <!-- Step 4: Collect Skull Necklace -->
     <section class="story-step" data-step="4">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/steamed_Bun_Xuanzang.png" alt="Steamed Bun on the ground...">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">Skull Necklace on the ground...</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="5">Ignore</button>
-            <button type="button" class="next-step-btn choice-btn" data-item="Skull Necklace" data-next="5">pick it</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/steamed_Bun_Xuanzang.png" alt="Steamed Bun on the ground...">
+        <p>Skull Necklace on the ground...</p>
+        <button type="button" class="next-step-btn" data-next="5">Ignore</button>
+        <button type="button" class="next-step-btn" data-item="Skull Necklace" data-next="5">pick it</button>
     </section>
 
-    <!-- page5 -->
+    <!-- Step 5: Meet Sandy -->
     <section class="story-step" data-step="5">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/Xuanzang_meet_Pigsy.png" alt="Xuanzang meets Pigsy">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">I am so hungry now.</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="6a">Talk to him</button>
-            <button type="button" class="next-step-btn choice-btn" data-give="Skull Necklace" data-next="6b">Give him the Necklace</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/Xuanzang_meet_Pigsy.png" alt="Xuanzang meets Pigsy">
+        <p>I am so hungry now.</p>
+        <button type="button" class="next-step-btn" data-next="6a">Talk to him</button>
+        <button type="button" class="next-step-btn" data-give="Skull Necklace" data-next="6b">Give him the Necklace</button>
     </section>
 
-    <!-- 6a page-rejection -->
+    <!-- Step 6a: Sandy rejection -->
     <section class="story-step" data-step="6a">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/angry_monkey.jpeg" alt="Monkey rejection">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">Rude words</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="4">Please wait</button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7d">End and leave</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/angry_monkey.jpeg" alt="Monkey rejection">
+        <p>Rude words</p>
+        <button type="button" class="next-step-btn" data-next="4">Please wait</button>
+        <button type="button" class="next-step-btn" data-next="7d">End and leave</button>
     </section>
 
-    <!--6b page-dialogue-->
+    <!-- Step 6b: Sandy dialogue -->
     <section class="story-step" data-step="6b">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/monkey_dialogue.jpg" alt="Monkey dialogue">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">Sandy's eyes blurred with tears, asked: "What and why would you want me?".</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="7a">
-              <span class="option-label">A:</span>
-              <span class="option-desc">Provide emotional safety, tell him he is no longer a sinner in your team, and value him as aa key partner in this great journey.</span>
-            </button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7b">
-              <span class="option-label">B:</span>
-              <span class="option-desc">Assign him a clear task: look after the luggage and logistics, promising to free him from the river.</span>
-            </button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7c">
-              <span class="option-label">C:</span>
-              <span class="option-desc">Preach to him sternly that he must endure all hardship during the journey to redeem his heavy sins.</span>
-            </button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/monkey_dialogue.jpg" alt="Monkey dialogue">
+        <p>Sandy's eyes blurred with tears, asked: "What and why would you want me?".</p>
+        <button type="button" class="next-step-btn" data-next="7a">
+            A: Provide emotional safety, tell him he is no longer a sinner in your team, and value him as aa key partner in this great journey.
+        </button>
+        <button type="button" class="next-step-btn" data-next="7b">
+            B: Assign him a clear task: look after the luggage and logistics, promising to free him from the river.
+        </button>
+        <button type="button" class="next-step-btn" data-next="7c">
+            C: Preach to him sternly that he must endure all hardship during the journey to redeem his heavy sins.
+        </button>
     </section>
 
-    <!-- 7A -->
+    <!-- Step 7a: Best choice -->
     <section class="story-step" data-mentee="Sandy" data-trust="40" data-step="7a">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 3 Complete</h2>
-        <p class="scene-text">A. TRUST SCORE + 40</p>
-        <p class="scene-text">Sandy joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn game-result-btn">SHOW GAME RESULT</button>
-        </div>
-      </div>
+        <h2>Chapter 3 Complete</h2>
+        <p>A. TRUST SCORE + 40</p>
+        <p>Sandy joins the team.</p>
+        <button type="button" class="game-result-btn">SHOW GAME RESULT</button>
     </section>
 
-    <!-- 7B -->
+    <!-- Step 7b: Good choice -->
     <section class="story-step" data-mentee="Sandy" data-trust="20" data-step="7b">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 3 Complete</h2>
-        <p class="scene-text">B. TRUST SCORE + 20</p>
-        <p class="scene-text">Sandy joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn game-result-btn">SHOW GAME RESULT</button>
-        </div>
-      </div>
+        <h2>Chapter 3 Complete</h2>
+        <p>B. TRUST SCORE + 20</p>
+        <p>Sandy joins the team.</p>
+        <button type="button" class="game-result-btn">SHOW GAME RESULT</button>
     </section>
 
-    <!-- 7c -->
+    <!-- Step 7c: Poor choice -->
     <section class="story-step" data-mentee="Sandy" data-trust="10" data-step="7c">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 3 Complete</h2>
-        <p class="scene-text">C. TRUST SCORE + 10</p>
-        <p class="scene-text">Sandy joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn game-result-btn">SHOW GAME RESULT</button>
-        </div> 
-      </div>
+        <h2>Chapter 3 Complete</h2>
+        <p>C. TRUST SCORE + 10</p>
+        <p>Sandy joins the team.</p>
+        <button type="button" class="game-result-btn">SHOW GAME RESULT</button>
     </section>
 
-    <!-- 7D -->
+    <!-- Step 7d: Leave alone -->
     <section class="story-step" data-trust="0" data-step="7d">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 3 Complete</h2>
-        <p class="scene-text">You leave the Flowingsand River alone.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn game-result-btn">SHOW GAME RESULT</button>
-        </div>
-      </div>
+        <h2>Chapter 3 Complete</h2>
+        <p>You leave the Flowingsand River alone.</p>
+        <button type="button" class="game-result-btn">SHOW GAME RESULT</button>
     </section>
-</div>
+  </div>
 </body>
 </html>

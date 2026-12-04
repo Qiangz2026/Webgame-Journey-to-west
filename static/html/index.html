@@ -1,39 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Journey to the West</title>
-  <link rel="stylesheet" href="/static/style.css" />
-  <script src="/static/game.js" defer></script>
+    <meta charset="UTF-8">
+    <title>Journey to the West</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/game.js" defer></script>
 </head>
 <body>
-  <main class="container">
-    <header class="game-header">
-      <h1>JOURNEY TO THE WEST</h1>
-    </header>
 
-    <!-- 1. Player Information Entry Page -->
-    <section id="intro-screen" class="card">
-      <img src="/static/pictures/game_main_picture.jpeg" alt="Game picture">
-      
-      <p class="subtitle">Before we begin, please let us know a little about you...</p>
+    <h1>JOURNEY TO THE WEST</h1>
 
-      <div class="form-group">
-        <label for="player-age">ENTER AGE:</label>
-        <input type="number" id="player-age" min="1" max="120" placeholder="e.g. 18" />
-      </div>
+    <img src="/static/pictures/game_main_picture.jpeg" alt="Game picture">
 
-      <div class="form-group">
-        <label for="player-name">ENTER NAME:</label>
-        <input type="text" id="player-name" placeholder="Enter your name" />
-      </div>
+    <p>Before we begin, please let us know a little about you...</p>
 
-      <p id="form-error" class="error-text hidden"></p>
+    <label for="player-age">ENTER AGE:</label>
+    <input type="number" id="player-age" min="1" max="120" placeholder="e.g. 18">
 
-      <div class="button-group">
-        <button id="submit-info-btn" type="button">OK</button>
-      </div>
-    </section>
-  </main>
+    <label for="player-name">ENTER NAME:</label>
+    <input type="text" id="player-name" placeholder="Enter your name">
+
+    <p id="form-error" class="hidden"></p>
+
+    <button id="submit-info-btn" type="button">OK</button>
+
 </body>
 </html>

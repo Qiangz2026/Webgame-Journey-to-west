@@ -10,218 +10,108 @@
   <div id="chapter1-container" class="container">
     <!-- chapter1-page1 -->
     <section class="story-step" data-step="1">
-      <h2>CHAPTER - 1: Meet the Monkey King -- Wukong!</h2>
-
-      <div class="image-box">
+        <h2>CHAPTER - 1: Meet the Monkey King -- Wukong!</h2>
         <img src="/static/pictures/chapter1.png" alt="Hand Mountain">
-      </div>
-
-      <div class="button-group">
         <button type="button" class="next-step-btn" data-next="2">START</button>
-      </div>
     </section>
 
     <!-- chapter1-page2 -->
-     <section class="story-step" data-step="2">
-      <!-- show arrived text -->
-      <div class="location-info">
-        <h2>You arrived Hand Mountain. </h2>
-        <img src="/static/pictures/hand_mountain.png" alt="hand_mountain">
-      </div>
-
-      <!-- show description of chapter1 -->
-      <div class="description-area">
+    <section class="story-step" data-step="2">
+        <h2>You arrived Hand Mountain.</h2>
+        <img src="/static/pictures/hand_mountain.png" alt="Hand Mountain">
         <p>
-          <strong>DESCRIPTION :</strong>
-          <span class="typewriter">
-            Beneath the towering peaks of Hand Mountain, Sun Wukong has been sealed for five hundred years.
-            Approach carefully and listen to his plea to earn his trust on your journey west.
-          </span>
+            <strong>DESCRIPTION :</strong>
+            <span class="typewriter">
+                Beneath the towering peaks of Hand Mountain, Sun Wukong has been sealed for five hundred years.
+                Approach carefully and listen to his plea to earn his trust on your journey west.
+            </span>
         </p>
-      </div>
-
-      <!-- button to page3 -->
-      <div class="button-group">
         <button type="button" class="next-step-btn" data-next="3">CONTINUE</button>
-      </div>
     </section>
 
-    <!--page3: Guanyin appeared and tell something--> 
+    <!-- Step 3: Guanyin appears -->
     <section class="story-step" data-step="3">
-      <div class="event-banner">
         <h2>Godess Guanyin Appeared</h2>
-      </div>
-
-      <div class="dialogue-row">
-        <div class="character-box">
-          <img src="/static/pictures/guanyin.png" alt="Goddess Guanyin">
-        </div>
-
-        <div class="dialogue-box">
-          <p class="dialogue-title"><strong>INTRODUCE</strong></p>
-          <p class="dialogue-text typewriter">
+        <img src="/static/pictures/guanyin.png" alt="Goddess Guanyin">
+        <p><strong>INTRODUCE</strong></p>
+        <p class="typewriter">
             I am Guanyin. Beneath this mountain lies Sun Wukong, once rebellious yet destined to protect the pilgrim on the journey to the Western Heaven.
-          </p>
-        </div>
-      </div>
-
-      <!-- button to page4 -->
-      <div class="button-group">
+        </p>
         <button type="button" class="next-step-btn" data-next="4">CONTINUE</button>
-      </div>
     </section>
 
-    <!-- show page4 -->
+    <!-- Step 4: Collect peach -->
     <section class="story-step" data-step="4">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/peach_tree.jpeg" alt="A big peach tree">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">A big peach tree...</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="5">Ignore</button>
-            <button type="button" class="next-step-btn choice-btn" data-item="Peach" data-next="5">pick peach</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/peach_tree.jpeg" alt="A big peach tree">
+        <p>A big peach tree...</p>
+        <button type="button" class="next-step-btn" data-next="5">Ignore</button>
+        <button type="button" class="next-step-btn" data-item="Peach" data-next="5">pick peach</button>
     </section>
 
-    <!-- page5 -->
+    <!-- Step 5: Meet Wukong -->
     <section class="story-step" data-step="5">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/monkey_trapped.png" alt="A monkey like person trapped in the stones in mountain">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">A monkey like person seemed trapped in the stones in mountain</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="6a">Talk to him</button>
-            <button type="button" class="next-step-btn choice-btn" data-give="Peach" data-next="6b">Give him a peach</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/monkey_trapped.png" alt="A monkey like person trapped in the stones in mountain">
+        <p>A monkey like person seemed trapped in the stones in mountain</p>
+        <button type="button" class="next-step-btn" data-next="6a">Talk to him</button>
+        <button type="button" class="next-step-btn" data-give="Peach" data-next="6b">Give him a peach</button>
     </section>
 
-    <!-- 6a page-rejection -->
+    <!-- Step 6a: Wukong rejection -->
     <section class="story-step" data-step="6a">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/angry_monkey.jpeg" alt="Monkey rejection">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">Rude words</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="4">Please wait</button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7d">End and leave</button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/angry_monkey.jpeg" alt="Monkey rejection">
+        <p>Rude words</p>
+        <button type="button" class="next-step-btn" data-next="4">Please wait</button>
+        <button type="button" class="next-step-btn" data-next="7d">End and leave</button>
     </section>
 
-    <!--6b page-dialogue-->
+    <!-- Step 6b: Wukong dialogue -->
     <section class="story-step" data-step="6b">
-      <!-- set status button -->
-      <div class="top-bar">
         <button type="button" class="status-btn">STATUS</button>
-      </div>
-
-      <div class="scene-row">
-        <div class="scene-box">
-          <img src="/static/pictures/monkey_dialogue.jpg" alt="Monkey dialogue">
-        </div>
-
-        <div class="choice-box">
-          <p class="scene-text">Who are you? What do you want from me?</p>
-
-          <div class="choice-buttons">
-            <button type="button" class="next-step-btn choice-btn" data-next="7a">
-              <span class="option-label">A:</span>
-              <span class="option-desc">Sit down, listen to his 500-year solitude, clean his fur and share your journey mission, kindly invite him as an equal partner.</span>
-            </button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7b">
-              <span class="option-label">B:</span>
-              <span class="option-desc">Feed him more peaches and offer a practical deal: set him freedom in exchange for protection.</span>
-            </button>
-            <button type="button" class="next-step-btn choice-btn" data-next="7c">
-              <span class="option-label">C:</span>
-              <span class="option-desc">Recite the tightening curse from Guanyin to force his submission and bring up his past mistakes.</span>
-            </button>
-          </div>
-        </div>
-      </div>
+        <img src="/static/pictures/monkey_dialogue.jpg" alt="Monkey dialogue">
+        <p>Who are you? What do you want from me?</p>
+        <button type="button" class="next-step-btn" data-next="7a">
+            A: Sit down, listen to his 500-year solitude, clean his fur and share your journey mission, kindly invite him as an equal partner.
+        </button>
+        <button type="button" class="next-step-btn" data-next="7b">
+            B: Feed him more peaches and offer a practical deal: set him freedom in exchange for protection.
+        </button>
+        <button type="button" class="next-step-btn" data-next="7c">
+            C: Recite the tightening curse from Guanyin to force his submission and bring up his past mistakes.
+        </button>
     </section>
 
-    <!-- 7A：player choice-show chapter1 result -->
+    <!-- Step 7a: Best choice -->
     <section class="story-step" data-mentee="Wukong" data-trust="40" data-step="7a">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 1 Complete</h2>
-        <p class="scene-text">A. TRUST SCORE + 40</p>
-        <p class="scene-text">Wukong joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn chapter2-btn">CONTINUE</button>
-        </div>
-      </div>
+        <h2>Chapter 1 Complete</h2>
+        <p>A. TRUST SCORE + 40</p>
+        <p>Wukong joins the team.</p>
+        <button type="button" class="chapter2-btn">CONTINUE</button>
     </section>
 
-    <!-- 7B：player choice-show chapter1 result -->
+    <!-- Step 7b: Good choice -->
     <section class="story-step" data-mentee="Wukong" data-trust="20" data-step="7b">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 1 Complete</h2>
-        <p class="scene-text">B. TRUST SCORE + 20</p>
-        <p class="scene-text">Wukong joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn chapter2-btn">CONTINUE</button>
-        </div>
-      </div>
+        <h2>Chapter 1 Complete</h2>
+        <p>B. TRUST SCORE + 20</p>
+        <p>Wukong joins the team.</p>
+        <button type="button" class="chapter2-btn">CONTINUE</button>
     </section>
 
-    <!-- 7c：player choice-show chapter1 result -->
+    <!-- Step 7c: Poor choice -->
     <section class="story-step" data-mentee="Wukong" data-trust="10" data-step="7c">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 1 Complete</h2>
-        <p class="scene-text">C. TRUST SCORE + 10</p>
-        <p class="scene-text">Wukong joins the team.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn chapter2-btn">CONTINUE</button>
-        </div>
-      </div>
+        <h2>Chapter 1 Complete</h2>
+        <p>C. TRUST SCORE + 10</p>
+        <p>Wukong joins the team.</p>
+        <button type="button" class="chapter2-btn">CONTINUE</button>
     </section>
 
-    <!-- 7D：Xuanzang leave the hand mountain alone. -->
+    <!-- Step 7d: Leave alone -->
     <section class="story-step" data-trust="0" data-step="7d">
-      <div class="choice-box">
-        <h2 class="chapter-title">Chapter 1 Complete</h2>
-        <p class="scene-text">You leave the hand mountain alone.</p>
-
-        <div class="choice-buttons">
-          <button type="button" class="choice-btn chapter2-btn">CONTINUE</button>
-        </div>
-      </div>
+        <h2>Chapter 1 Complete</h2>
+        <p>You leave the hand mountain alone.</p>
+        <button type="button" class="chapter2-btn">CONTINUE</button>
     </section>
 </div>
 </body>

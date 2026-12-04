@@ -1,70 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Game Result - Journey to the West</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/game.js" defer></script>
+    <meta charset="UTF-8">
+    <title>Game Result - Journey to the West</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/game.js" defer></script>
 </head>
 <body>
-  <main id="result-container" class="container">
-    <header class="result-header">
-      <h1>GAME RESULT</h1>
-    </header>
-
+    <h1>GAME RESULT</h1>
     <hr>
-
-    <section class="team-section">
-      <h2>YOUR TEAM</h2>
-      <div class="team-cards" id="result-team-cards">
-        <div class="team-card" id="team-master">
-          <div class="avatar-box"></div>
-          <p>Master Xuanzang</p>
-        </div>
-
-        <div class="team-card" id="team-mentee-1" data-mentee="Wukong">
-          <div class="avatar-box"></div>
-          <p>Mentee Wukong ♥ <span id="mentee1-score">?</span></p>
-        </div>
-
-        <div class="team-card" id="team-mentee-2" data-mentee="Pigsy">
-          <div class="avatar-box"></div>
-          <p>Mentee Pigsy ♥ <span id="mentee2-score">?</span></p>
-        </div>
-
-        <div class="team-card" id="team-mentee-3" data-mentee="Sandy">
-          <div class="avatar-box"></div>
-          <p>Mentee Sandy ♥ <span id="mentee3-score">?</span></p>
-        </div>
-      </div>
-    </section>
-
+    <h2>YOUR TEAM</h2>
+    <p>Master Xuanzang</p>
+    <p class="team-card" data-mentee="Wukong">
+        Mentee Wukong ♥ <span>?</span>
+    </p>
+    <p class="team-card" data-mentee="Bajay">
+        Mentee Bajay ♥ <span>?</span>
+    </p>
+    <p class="team-card" data-mentee="Sandy">
+        Mentee Sandy ♥ <span>?</span>
+    </p>
     <hr>
-
-    <section class="ending-overview">
-      <div class="ending-box">
-        <h2>ENDING</h2>
-        <p id="ending-description">
-          Based on the different trust scores, show different game ending to player.
-        </p>
-      </div>
-
-      <div class="trust-circle-box">
-        <h3>TOTAL TRUST SCORE</h3>
-        <p class="total-trust">
-            <span id="total-trust-percent">?</span>%
-        </p>
-        <p><span id="total-trust-score">?</span> / 120 points</p>
-      </div>
-    </section>
-
+    <h2>ENDING</h2>
+    <p id="ending-description">
+        Based on the different trust scores, show different game ending to player.
+    </p>
+    <h3>TOTAL TRUST SCORE</h3>
+    <p><span id="total-trust-percent">?</span>%</p>
+    <p><span id="total-trust-score">?</span> / 120 points</p>
     <hr>
-
-    <footer class="result-actions">
-      <button type="button" id="wiki-btn" class="wiki-btn">Wiki: Journey to the West</button>
-      <button type="button" id="play-again-btn">PLAY AGAIN</button>
-      <button type="button" id="result-exit-btn">EXIT GAME</button>
-    </footer>
-  </main>
+    <button type="button" id="wiki-btn">Wiki: Journey to the West</button>
+    <button type="button" id="play-again-btn">PLAY AGAIN</button>
+    <button type="button" id="result-exit-btn">EXIT GAME</button>
 </body>
 </html>

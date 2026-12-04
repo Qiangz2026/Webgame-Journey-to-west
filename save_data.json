@@ -1,18 +1,16 @@
 {
     "gameState": {
-        "location": "Gao Village",
-        "mentees": [
-            "Wukong"
-        ],
+        "location": "Hand Mountain",
+        "mentees": [],
         "trustScores": {
-            "wukong": 40,
-            "pigsy": 0,
+            "wukong": 0,
+            "bajay": 0,
             "sandy": 0
         },
         "inventory": []
     },
-    "currentChapterUrl": "/chapter-2",
-    "chapter1CurrentStep": null,
-    "chapter2CurrentStep": "4",
+    "currentChapterUrl": "/chapter-1",
+    "chapter1CurrentStep": "6b",
+    "chapter2CurrentStep": null,
     "chapter3CurrentStep": null
 }

@@ -1,38 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Player Status</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/game.js" defer></script>
+    <meta charset="UTF-8">
+    <title>Player Status</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/game.js" defer></script>
 </head>
 <body>
-  <main class="status-page" id="status-container">
-    <!-- Top title -->
-    <header class="status-header">
-      <h1 class="status-title">PLAYER STATUS</h1>
-    </header>
-
-    <hr class="status-divider">
-
-    <!-- status information area -->
-    <section class="status-details">
+    <h1>PLAYER STATUS</h1>
+    <hr>
     <p>LOCATION: <span id="status-location"></span></p>
     <p>MENTEE: <span id="status-mentee"></span></p>
-    <p>TRUST POINTS EARNED:
-        <span id="status-trust-points"></span>
-    </p>
+    <p>TRUST POINTS EARNED: <span id="status-trust-points"></span></p>
     <p>INVENTORY: <span id="status-inventory"></span></p>
-    </section>
-
-    <hr class="status-divider">
-
-    <!-- Three button linked to somewhere -->
-    <footer class="status-actions">
-      <button type="button" class="back-to-game-btn" id="back-to-game-btn">BACK TO GAME</button>
-      <button type="button" class="save-data-btn" id="save-data-btn">SAVE DATA</button>
-      <button type="button" class="exit-home-btn" id="exit-to-home-btn">EXIT</button>
-    </footer>
-  </main>
+    <hr>
+    <button type="button" id="back-to-game-btn">BACK TO GAME</button>
+    <button type="button" id="save-data-btn">SAVE DATA</button>
+    <button type="button" id="exit-to-home-btn">EXIT</button>
 </body>
 </html>

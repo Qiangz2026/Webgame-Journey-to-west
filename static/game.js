@@ -194,21 +194,6 @@ if (resumeGameBtn) {
 }
 
 // 6. Chapter Pages
-function typewriterEffect(element) {
-    const fullText = element.textContent.trim();
-    element.textContent = "";
-    let index = 0;
-
-    const timer = setInterval(function () {
-        element.textContent += fullText[index];
-        index++;
-
-        if (index >= fullText.length) {
-            clearInterval(timer);
-        }
-    }, 70);
-}
-
 function setupChapterSteps(containerId, storageKey) {
   const container = document.querySelector(containerId);
   if (!container) {
@@ -224,11 +209,6 @@ function setupChapterSteps(containerId, storageKey) {
     for (const step of steps) {
       if (step.dataset.step === targetStep) {
         step.style.display = "block";
-        const typewriterElements = step.querySelectorAll(".typewriter");
-
-        for (const element of typewriterElements) {
-          typewriterEffect(element);
-        }
 
         const mentee = step.dataset.mentee;
         const trust = step.dataset.trust;

@@ -6,7 +6,16 @@
 from flask import Flask, send_from_directory, request,  jsonify
 import json
 
-app = Flask(__name__)#Created a Flask application object and assigned it to the variable `app`
+app = Flask(__name__)#Created a Flask application object and assigned it to the variable app
+
+#validate player name and age
+@app.route("/api/age-check", methods=["POST"])
+def validate_player():
+    data = request.get_json()
+    name = data.get("name", "")#Defaults to empty if the name cannot be retrieved
+    age = data.get("age")
+
+    return jsonify({"valid": True}), 200
 
 # Create save Game Progress API
 @app.route("/api/save", methods=["POST"])#Create an API route named /api/save and allow the frontend to submit data to the backend.

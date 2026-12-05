@@ -14,7 +14,7 @@ const gameState = {
     bajay: 0,
     sandy: 0
   },
-  inventory: []
+  inventory: []//three possible items: Peach, steamed Bun, Skull Necklace
 };
 
 // 2. Game State Functions
@@ -39,15 +39,15 @@ function resetGameState() {
 
 // Start a new game from Chapter 1
 function startNewGame() {
-    resetGameState();
+    resetGameState();//Clear the previous game state before starting a new game.
 
-    sessionStorage.removeItem("chapter1CurrentStep");
+    sessionStorage.removeItem("chapter1CurrentStep");//clear previous also chapterCurrentStep before a new game
     sessionStorage.removeItem("chapter2CurrentStep");
     sessionStorage.removeItem("chapter3CurrentStep");
 
-    sessionStorage.setItem("currentChapterUrl", "/chapter-1");
+    sessionStorage.setItem("currentChapterUrl", "/chapter-1");//record current game chapter
 
-    window.location.href = "/chapter-1";
+    window.location.href = "/chapter-1";//page goes to chapter-1
 }
 
 // Calculate the total trust score
@@ -62,17 +62,17 @@ function loadGameState() {
   const savedState = sessionStorage.getItem("journeyGameState");
 
   if (savedState) {
-    const savedData = JSON.parse(savedState);
+    const savedData = JSON.parse(savedState);//Convert the game state, stored as a string in sessionStorage, into JSON format.
     Object.assign(gameState, savedData);//Used to copy the properties of savedState into object gameState
   }
 }
 
 // 3. Game Initialization
 // Load saved game data when the page loads
-loadGameState();
+loadGameState();//Check for the existence of a previous game state in the browser.
 
 // Update location when entering Chapter 1-3
-const currentPath = window.location.pathname;
+const currentPath = window.location.pathname;//The path within the current page URL.
 
 if (currentPath === "/chapter-1") {
     gameState.location = "Hand Mountain";
@@ -87,17 +87,17 @@ if (currentPath === "/chapter-1" ||
     currentPath === "/chapter-3") {
 
     sessionStorage.setItem("currentChapterUrl", currentPath);
-    saveGameState();
+    saveGameState();//Save the gameState (with the updated location) to sessionStorage.
 }
 
 // 4. Index Page
 //index page:Determine whether the age meets the game's requirements
 function handleInfoSubmit() {
   const ageInput = document.querySelector("#player-age");//Get the element for the age input field
-  const nameInput = document.querySelector("#player-name");//Get the element for the name input field
+  const nameInput = document.querySelector("#player-name");
   const formError = document.querySelector("#form-error");//Retrieve the text element used for displaying error messages
   const ageValue = Number(ageInput.value);//Convert the age input value into a number
-  const nameValue = nameInput.value.trim();//Remove any extra spaces from the beginning and end of the name input value.
+  const nameValue = nameInput.value;
 
 //If the age is empty or less than or equal to 0, or if the name is empty, display an error message and stop the submission.
   if (!ageInput.value || ageValue <= 0 || nameValue === "") {
@@ -113,14 +113,12 @@ function handleInfoSubmit() {
     alert("Sorry, this game is not suitable for minors (under 12).");
     ageInput.value = "";//clear the age input field.
     nameInput.value = "";//clear the name input field.
-    ageInput.focus();//focus on the age input box again.
     return;
   }
   playerState.age = ageValue;//Store the validated age in playerState.
   playerState.name = nameValue;//Store the validated name in playerState.
-//Serialize player information into a JSON string and store it in `localStorage` to persist it across pages.
-  localStorage.setItem("journeyPlayerState", JSON.stringify(playerState));
-
+//Serialize player information into a JSON string and store it in sessionStorage to persist it across pages.
+  sessionStorage.setItem("journeyPlayerState", JSON.stringify(playerState));
 //Navigate to the home route /home
   window.location.href = "/home";
 }
@@ -137,7 +135,8 @@ if (submitInfoBtn) {
 const welcomeText = document.querySelector("#welcome-text");
 
 if (welcomeText) {
-    const savedData = localStorage.getItem("journeyPlayerState");
+    const savedData = session
+    Storage.getItem("journeyPlayerState");
     const savedPlayer = JSON.parse(savedData);
 
     if (savedPlayer && savedPlayer.name) {
@@ -270,7 +269,7 @@ function setupChapterSteps(containerId, storageKey) {
   });
 }
 
-//Initialize the step logic for Chapter1-3 separately (each using its own independent container and `sessionStorage` key).
+//Initialize the step logic for Chapter1-3 separately (each using its own independent container and sessionStorage key).
 setupChapterSteps("#chapter1-container", "chapter1CurrentStep");
 setupChapterSteps("#chapter2-container", "chapter2CurrentStep");
 setupChapterSteps("#chapter3-container", "chapter3CurrentStep");

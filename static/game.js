@@ -135,8 +135,7 @@ if (submitInfoBtn) {
 const welcomeText = document.querySelector("#welcome-text");
 
 if (welcomeText) {
-    const savedData = session
-    Storage.getItem("journeyPlayerState");
+    const savedData = sessionStorage.getItem("journeyPlayerState");
     const savedPlayer = JSON.parse(savedData);
 
     if (savedPlayer && savedPlayer.name) {

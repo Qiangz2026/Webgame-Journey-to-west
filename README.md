@@ -19,10 +19,23 @@ Their choices affect trust points and the final ending.
 
 ## Technologies
 
--   HTML and CSS --- page structure and styling.
--   Vanilla JavaScript --- game logic and browser storage.
--   Python and Flask --- web server and save/load API.
--   JSON --- server-side game save data.
+- HTML and CSS — page structure and styling.
+- Vanilla JavaScript — game logic, game state management,
+  user interaction, browser storage, and API communication.
+- Python and Flask — page routing, player information
+  validation, save/load functionality, and final game
+  result calculations.
+- JSON — frontend-backend data exchange and server-side
+  game save data.
+
+## API Endpoints
+
+| Endpoint | Method | Description |
+| --- | --- | --- |
+| /api/age-check | POST | Validate player name and age |
+| /api/save | POST | Save game progress |
+| /api/load | GET | Retrieve saved game progress |
+| /api/result | POST | Calculate final trust score, percentage, and ending |
 
 ## How to Run
 
@@ -44,7 +57,13 @@ Their choices affect trust points and the final ending.
 
 ## Save and Load
 
-Game progress is tracked using `sessionStorage`. Player information is
-stored in `localStorage`. The Save Data button sends game progress to
-the Flask backend, which stores it in `save_data.json`. The game uses a
-single manual save slot.
+Game progress and player information are stored in
+sessionStorage to preserve data across page navigation.
+
+The Save Data button sends the current game progress
+to the Flask backend, which stores it in save_data.json.
+
+The Resume Game button retrieves the saved data from
+the backend and restores the previous game progress.
+
+The game uses a single manual save slot.

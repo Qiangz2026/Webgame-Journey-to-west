@@ -28,6 +28,28 @@ def validate_player():
 
     return jsonify({"valid": True}), 200
 
+# Calculate the final game result
+@app.route("/api/result", methods=["POST"])
+def calculate_result():
+    data = request.get_json()
+
+    wukong = data.get("wukong", 0)
+    bajay = data.get("bajay", 0)
+    sandy = data.get("sandy", 0)
+    total_trust = wukong + bajay + sandy
+    trust_percent = round(total_trust / 120 * 100)
+    if total_trust >= 80:
+        ending = "Best partnership. The team start their journey as trust and equal companions."
+    elif total_trust >= 40:
+        ending = "Good cooperation. The team functions like a professional group in the beginning."
+    else:
+        ending = "Forced team. The team walk into the journey under tension and mistrust."
+    return jsonify({
+    "totalTrust": total_trust,
+    "trustPercent": trust_percent,
+    "ending": ending
+    }), 200
+
 # Create save Game Progress API
 @app.route("/api/save", methods=["POST"])#Create an API route named /api/save and allow the frontend to submit data to the backend.
 def save_game():

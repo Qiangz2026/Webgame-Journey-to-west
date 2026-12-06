@@ -14,6 +14,17 @@ def validate_player():
     data = request.get_json()
     name = data.get("name", "")#Defaults to empty if the name cannot be retrieved
     age = data.get("age")
+    if not name.strip() or age <= 0:#Determine whether the name is empty or contains only spaces. also determine if age is less than 0.
+        return jsonify({
+            "valid": False,
+            "message": "Please enter a valid age or name."
+        }), 400
+    if age < 12:
+        return jsonify({
+        "valid": False,
+        "message": "Sorry, this game is not suitable for minors (under 12)."
+        }), 400
+
 
     return jsonify({"valid": True}), 200
 

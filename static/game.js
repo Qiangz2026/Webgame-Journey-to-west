@@ -395,21 +395,32 @@ for (const card of menteeCards) {
 
 // Display ending based on total trust points
 const endingDescription = document.querySelector("#ending-description");
-if (endingDescription) {
-  const totalTrust = getTotalTrust();
+async function displayGameResult() {
+  if (!endingDescription) return;
+  try{
+    // Send trust scores to the backend
+  const response = await fetch("/api/result", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(gameState.trustScores)
+  });
 
-// Display total trust score and percentage
-    document.querySelector("#total-trust-score").textContent = totalTrust;
-    const trustPercent = Math.round(totalTrust / 120 * 100);
-    document.querySelector("#total-trust-percent").textContent = trustPercent;
-  if (totalTrust >= 80) {
-    endingDescription.textContent = "Best partnership. The team start their journey as trust and equal companions.";
-  } else if (totalTrust >= 40) {
-    endingDescription.textContent = "Good cooperation. The team functions like a professional group in the beginning.";
-  } else {
-    endingDescription.textContent = "Forced team. The team walk into the journey under tension and mistrust.";
+  if (!response.ok) {
+    alert("Failed to calculate the game result.");
+    return;
+  }
+  const data = await response.json();
+// Display the final game result
+  document.querySelector("#total-trust-score").textContent = data.totalTrust;
+  document.querySelector("#total-trust-percent").textContent = data.trustPercent;
+  endingDescription.textContent = data.ending;
+  }catch(error){
+    alert("Failed to get the game result.");
   }
 }
+displayGameResult();
 
 //Listen for events on the three buttons within `game_result` and implement page navigation.
 document.addEventListener("click", function(event){

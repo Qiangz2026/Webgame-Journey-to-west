@@ -50,7 +50,7 @@ function startNewGame() {
     window.location.href = "/chapter-1";//page goes to chapter-1
 }
 
-// Calculate the total trust score
+// Calculate the current total trust score for the status page
 function getTotalTrust() {
     return gameState.trustScores.wukong +
            gameState.trustScores.bajay +
@@ -62,7 +62,7 @@ function loadGameState() {
   const savedState = sessionStorage.getItem("journeyGameState");
 
   if (savedState) {
-    const savedData = JSON.parse(savedState);//Convert the game state, stored as a string in sessionStorage, into JSON format.
+    const savedData = JSON.parse(savedState);// Convert the JSON string back into a JavaScript object
     Object.assign(gameState, savedData);//Used to copy the properties of savedState into object gameState
   }
 }
@@ -198,26 +198,27 @@ if (resumeGameBtn) {
 }
 
 // 6. Chapter Pages
+// Manage story steps and player interactions for each chapter
 function setupChapterSteps(containerId, storageKey) {
-  const container = document.querySelector(containerId);
-  if (!container) {
+  const container = document.querySelector(containerId);// Find the current chapter container
+  if (!container) {// Stop if the chapter container does not exist on this page
     return;
   }
-
+// Display a story step and update the game state
   function showStep(stepNumber) {
-    const targetStep = String(stepNumber);
-    sessionStorage.setItem(storageKey, targetStep);
+    const targetStep = String(stepNumber);// Convert the step number to a string
+    sessionStorage.setItem(storageKey, targetStep);// Save the current story step to sessionStorage
 
-    const steps = container.querySelectorAll(".story-step");
+    const steps = container.querySelectorAll(".story-step");// Get all story steps in the current chapter
 
     for (const step of steps) {
-      if (step.dataset.step === targetStep) {
+      if (step.dataset.step === targetStep) {// Display the matching story step
         step.style.display = "block";
 
-        const mentee = step.dataset.mentee;
+        const mentee = step.dataset.mentee;// Read the mentee name from HTML
         const trust = step.dataset.trust;
 
-        if (trust !== undefined) {
+        if (trust !== undefined) {// Update the trust score if the step has a data-trust attribute
           const score = Number(trust);
 
           if (currentPath === "/chapter-1") {
@@ -228,25 +229,25 @@ function setupChapterSteps(containerId, storageKey) {
             gameState.trustScores.sandy = score;
           }
         }
-
+// Recruit the mentee and prevent duplicate recruitment
         if (mentee && !gameState.mentees.includes(mentee)) {
           gameState.mentees.push(mentee);
         }
-
+// Save the game state if the trust score or mentee data is present
         if (trust !== undefined || mentee) {
           saveGameState();
         }
       } else {
-        step.style.display = "none";
+        step.style.display = "none";// Hide all other story steps
       }
     }
   }
 
-  const savedStep = sessionStorage.getItem(storageKey) || "1";
-  showStep(savedStep);
+  const savedStep = sessionStorage.getItem(storageKey) || "1";// Restore the saved step or start from Step 1
+  showStep(savedStep);// Display the current story step
 
   container.addEventListener("click", function (event) {
-    const btn = event.target.closest(".next-step-btn");
+    const btn = event.target.closest(".next-step-btn");// Find the clicked story navigation button
     if (!btn) {
       return;
     }
@@ -259,17 +260,17 @@ function setupChapterSteps(containerId, storageKey) {
     // Remove the gifted item from inventory
     const gift = btn.dataset.give;
     if (gift) {
-      if (!gameState.inventory.includes(gift)) {
+      if (!gameState.inventory.includes(gift)) {// Check whether the player has the required item
         alert("You don't have this item!");
         return;
       }
-      gameState.inventory = gameState.inventory.filter(item => item !== gift);
+      gameState.inventory = gameState.inventory.filter(item => item !== gift);// Remove the gifted item from the inventory
       saveGameState();
     }
 
-    const nextStep = btn.dataset.next;
+    const nextStep = btn.dataset.next;// Read the next story step from the button
     if (nextStep) {
-      showStep(nextStep);
+      showStep(nextStep);// Display the next story step
     }
   });
 }

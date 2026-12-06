@@ -92,35 +92,41 @@ if (currentPath === "/chapter-1" ||
 
 // 4. Index Page
 //index page:Determine whether the age meets the game's requirements
-function handleInfoSubmit() {
+async function handleInfoSubmit() {
   const ageInput = document.querySelector("#player-age");//Get the element for the age input field
   const nameInput = document.querySelector("#player-name");
   const formError = document.querySelector("#form-error");//Retrieve the text element used for displaying error messages
   const ageValue = Number(ageInput.value);//Convert the age input value into a number
   const nameValue = nameInput.value;
-
-//If the age is empty or less than or equal to 0, or if the name is empty, display an error message and stop the submission.
-  if (!ageInput.value || ageValue <= 0 || nameValue === "") {
-  formError.textContent = "Please enter a valid age or name.";
-  formError.classList.remove("hidden");
-  return;
-  }
-
-  formError.classList.add("hidden");//Hide the error message when the input is valid.
-
-//Check whether the age is under 12; if it is, display a pop-up alert.
-  if (ageValue < 12) {
-    alert("Sorry, this game is not suitable for minors (under 12).");
-    ageInput.value = "";//clear the age input field.
-    nameInput.value = "";//clear the name input field.
+  try{
+    const response = await fetch("/api/age-check", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/JSON"
+    },
+    body: JSON.stringify({
+      name: nameValue,
+      age: ageValue
+    })
+  })
+  const data = await response.json();
+// Handle the validation result
+  if (!data.valid) {
+    formError.textContent = data.message;
+    formError.classList.remove("hidden");
     return;
   }
+  formError.classList.add("hidden");
   playerState.age = ageValue;//Store the validated age in playerState.
   playerState.name = nameValue;//Store the validated name in playerState.
 //Serialize player information into a JSON string and store it in sessionStorage to persist it across pages.
   sessionStorage.setItem("journeyPlayerState", JSON.stringify(playerState));
 //Navigate to the home route /home
   window.location.href = "/home";
+  }catch (error){
+    alert("Failed to connect to the server.");
+  }
+  
 }
 
 // Bind the OK button to player information validation.

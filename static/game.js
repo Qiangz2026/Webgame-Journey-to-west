@@ -187,7 +187,7 @@ if (resumeGameBtn) {
         if (data[key] !== null) {
           sessionStorage.setItem(key, data[key]);
         } else {
-          sessionStorage.removeItem(key);
+          sessionStorage.removeItem(key);// Remove old progress that does not belong to this saved game(but stored in the sessionStorage).
         }
       }
       window.location.href = data.currentChapterUrl;
@@ -215,8 +215,8 @@ function setupChapterSteps(containerId, storageKey) {
       if (step.dataset.step === targetStep) {// Display the matching story step
         step.style.display = "block";
 
-        const mentee = step.dataset.mentee;// Read the mentee name from HTML
-        const trust = step.dataset.trust;
+        const mentee = step.dataset.mentee;// Read the mentee name from HTML, only exist in 7a,7b,7c,
+        const trust = step.dataset.trust;//only exist in 7a,7b,7c,7d
 
         if (trust !== undefined) {// Update the trust score if the step has a data-trust attribute
           const score = Number(trust);
@@ -322,23 +322,23 @@ if (statusLocation) {
 const statusMentee = document.querySelector("#status-mentee");
 
 if (statusMentee) {
-  statusMentee.textContent = gameState.mentees.join(", ");
+  statusMentee.textContent = gameState.mentees.join(", ");//if there are over 1 mentee, show all with , each other
 }
 
 // Display total trust points on the status page
 const statusTrustPoints = document.querySelector("#status-trust-points");
 if (statusTrustPoints) {
-  statusTrustPoints.textContent = getTotalTrust();
+  statusTrustPoints.textContent = getTotalTrust();//Directly call function to get the total trust scores.
 }
 
 // Display inventory on the status page
 const statusInventory = document.querySelector("#status-inventory");
 
 if (statusInventory) {
-  statusInventory.textContent = gameState.inventory.join(", ");
+  statusInventory.textContent = gameState.inventory.join(", ");//Same as mentees
 }
 
-//Three buttons in status page linked to somewhere
+// Handle the three action buttons on the status page.
 document.addEventListener("click", async function(event){
   const statusActionBtn = event.target.closest("#back-to-game-btn, #save-data-btn, #exit-to-home-btn");
   if (!statusActionBtn){
@@ -347,7 +347,7 @@ document.addEventListener("click", async function(event){
   const id = statusActionBtn.id;
   if (id === "back-to-game-btn"){
     const returnUrl = sessionStorage.getItem("statusReturnUrl");
-    window.location.href = returnUrl || "/chapter-1";
+    window.location.href = returnUrl || "/chapter-1";//If no valid returnUrl is found, return to the first chapter.
   } else if (id === "save-data-btn"){//Save game data to the backend in JSON format.
     const saveData = {
       gameState: gameState,
@@ -360,7 +360,7 @@ document.addEventListener("click", async function(event){
       const response = await fetch("/api/save", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(saveData)
+        body: JSON.stringify(saveData)//Convert a JavaScript object into a JSON string.
       });
 
       if (response.ok) {
@@ -380,14 +380,14 @@ document.addEventListener("click", async function(event){
 
 // 8. Game Result Page
 // Display recruited mentees on the result page
-const menteeCards = document.querySelectorAll(".team-card[data-mentee]");
+const menteeCards = document.querySelectorAll(".team-card[data-mentee]");//game_result html
 
 for (const card of menteeCards) {
   const mentee = card.dataset.mentee;
 
   if (gameState.mentees.includes(mentee)) {
-    card.style.display = "";
-    const score = gameState.trustScores[mentee.toLowerCase()];
+    card.style.display = "";// Keep the original CSS layout of the card.
+    const score = gameState.trustScores[mentee.toLowerCase()];//transfer "Wukong" to "wukong"(form in gamestate)
     card.querySelector("span").textContent = score;
   } else {
     card.style.display = "none";
@@ -397,7 +397,9 @@ for (const card of menteeCards) {
 // Display ending based on total trust points
 const endingDescription = document.querySelector("#ending-description");
 async function displayGameResult() {
-  if (!endingDescription) return;
+  if (!endingDescription){
+    return;
+  }
   try{
     // Send trust scores to the backend
   const response = await fetch("/api/result", {

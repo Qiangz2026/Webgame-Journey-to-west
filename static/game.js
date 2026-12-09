@@ -21,7 +21,7 @@ const gameState = {
 // Save game state to sessionStorage
 function saveGameState() {
   sessionStorage.setItem("journeyGameState", JSON.stringify(gameState));
-}//sessionStorage can only store data in the form of strings. So need JSON.stringify(gameState)
+}//sessionStorage can only store data in the form of strings. So need JSON.stringify(gameState), convert gameState into a JSON string.
 
 // Reset game state for a new game(used for play again and start a new game)
 //Call this function when the player clicks "Start Game" or "Play Again."
@@ -68,9 +68,8 @@ function loadGameState() {
 }
 
 // 3. Game Initialization
-// Load saved game data when the page loads
-loadGameState();//Check for the existence of a previous game state in the browser.
-
+// Restore game state from sessionStorage when the page loads.
+loadGameState();
 // Update location when entering Chapter 1-3
 const currentPath = window.location.pathname;//The path within the current page URL.
 
@@ -126,7 +125,6 @@ async function handleInfoSubmit() {
   }catch (error){
     alert("Failed to connect to the server.");
   }
-  
 }
 
 // Bind the OK button to player information validation.
@@ -184,7 +182,7 @@ if (resumeGameBtn) {
       ];
 
       for (const key of stepKeys) {
-        if (data[key] !== null) {
+        if (data[key] !== null) {//If the retrieved chapter step count is not null
           sessionStorage.setItem(key, data[key]);
         } else {
           sessionStorage.removeItem(key);// Remove old progress that does not belong to this saved game(but stored in the sessionStorage).

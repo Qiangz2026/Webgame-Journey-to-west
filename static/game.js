@@ -213,7 +213,7 @@ function setupChapterSteps(containerId, storageKey) {
       if (step.dataset.step === targetStep) {// Display the matching story step
         step.style.display = "block";
 
-        const mentee = step.dataset.mentee;// Read the mentee name from HTML, only exist in 7a,7b,7c,
+        const mentee = step.dataset.mentee;// Read the mentee name from HTML, only exist in 7a,7b,7c, if this data attribute exists, means he must be recruited.
         const trust = step.dataset.trust;//only exist in 7a,7b,7c,7d
 
         if (trust !== undefined) {// Update the trust score if the step has a data-trust attribute
@@ -250,7 +250,7 @@ function setupChapterSteps(containerId, storageKey) {
       return;
     }
     // Read the item from the clicked button
-    const item = btn.dataset.item;
+    const item = btn.dataset.item;// if item exists, means you choose pick it. Because only this button have this attribute.
     if (item && !gameState.inventory.includes(item)) {//The item exists, but is not yet in the inventory; this prevents duplicate pickups.
       gameState.inventory.push(item);
       saveGameState();
@@ -282,7 +282,7 @@ setupChapterSteps("#chapter3-container", "chapter3CurrentStep");
 document.addEventListener("click", function (event) {
 
     if (event.target.closest(".chapter2-btn")) {
-        sessionStorage.removeItem("chapter1CurrentStep");
+        sessionStorage.removeItem("chapter1CurrentStep");// Clear the story progress of the completed chapter
         sessionStorage.setItem("chapter2CurrentStep", "1");
         window.location.href = "/chapter-2";
 
@@ -298,7 +298,6 @@ document.addEventListener("click", function (event) {
         sessionStorage.removeItem("chapter3CurrentStep");
         window.location.href = "/game_result";
     }
-
 });
 
 // 7. Status Page

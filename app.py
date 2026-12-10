@@ -37,7 +37,7 @@ def calculate_result():
     bajay = data.get("bajay", 0)
     sandy = data.get("sandy", 0)
     total_trust = wukong + bajay + sandy
-    trust_percent = round(total_trust / 120 * 100)
+    trust_percent = round(total_trust / 60 * 100)
     if total_trust >= 80:
         ending = "Best partnership. The team start their journey as trust and equal companions."
     elif total_trust >= 40:
